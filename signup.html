@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyMate - Sign Up / Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="signup-container">
+    <h2>🔐 Welcome to MoneyMate</h2>
+    <p>Sign up or log in to track your expenses securely.</p>
+
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    function signup() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if (!username || !password) return alert('Enter both fields');
+      localStorage.setItem('user_' + username, password);
+      localStorage.setItem('currentUser', username);
+      alert('Sign-up successful!');
+      window.location.href = 'index.html';
+    }
+
+    function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const stored = localStorage.getItem('user_' + username);
+      if (stored === password) {
+        localStorage.setItem('currentUser', username);
+        alert('Login successful!');
+        window.location.href = 'index.html';
+      } else {
+        alert('Invalid username or password');
+      }
+    }
+  </script>
+</body>
+</html>

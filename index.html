@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyMate - College Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="checkLogin()">
+  <header>
+    <h1>🎓 MoneyMate</h1>
+    <p>Track your pocket money & college expenses easily</p>
+  </header>
+
+  <main>
+    <section class="balance">
+      <h2>Total Balance: ₹<span id="balance">0</span></h2>
+      <button id="logout-btn" onclick="logout()">Logout</button>
+    </section>
+
+    <section class="content">
+      <div class="left-panel">
+        <h3>Add Transaction</h3>
+        <form id="transaction-form">
+          <input type="text" id="desc" placeholder="e.g., Lunch, Books, Travel" required>
+          <input type="number" id="amount" placeholder="Amount (₹)" required>
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Books">Books</option>
+            <option value="Travel">Travel</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="type">
+            <option value="income">Pocket Money</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="transactions">
+          <div class="transaction-columns">
+            <div class="income-section">
+              <h3>Pocket Money</h3>
+              <ul id="income-list"></ul>
+            </div>
+            <div class="expense-section">
+              <h3>Expenses</h3>
+              <ul id="expense-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <h3>Expense Breakdown</h3>
+        <div class="chart-container">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 MoneyMate | Built for College Students 💡</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
